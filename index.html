@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー / 隐私政策 — 啾呜英語</title>
+<style>
+  :root {
+    --primary: #5856D6;
+    --text: #1E293B;
+    --text-secondary: #64748B;
+    --bg: #FFFFFF;
+    --card: #F8FAFC;
+    --border: #E2E8F0;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #818CF8;
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --bg: #09090B;
+      --card: #1E293B;
+      --border: #334155;
+    }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.5rem; color: var(--primary); margin: 24px 0 8px; }
+  h2 { font-size: 1.1rem; color: var(--primary); margin: 20px 0 8px; border-top: 1px solid var(--border); padding-top: 16px; }
+  h3 { font-size: .95rem; color: var(--text); margin: 12px 0 4px; }
+  p, li { font-size: .88rem; color: var(--text-secondary); margin-bottom: 6px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  strong { color: var(--text); }
+  .lang-section { margin-bottom: 32px; padding: 20px; background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); }
+  .lang-label { font-size: .75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; display: block; }
+  .footer { text-align: center; margin-top: 32px; padding: 16px; font-size: .78rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
+  a { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<h1>プライバシーポリシー / 隐私政策</h1>
+<p style="color:var(--text-secondary);margin-bottom:20px;">啾呜英語（95-English）</p>
+
+<!-- ====== 日本語 ====== -->
+<div class="lang-section">
+<span class="lang-label">日本語</span>
+<p><strong>最終更新日：2026年8月10日</strong></p>
+<p>本プライバシーポリシーは、啾呜英語（以下「本アプリ」）がお客様の個人情報をどのように取り扱うかについて説明するものです。</p>
+
+<h2>第1条：収集する情報</h2>
+<p>本アプリは、以下の情報を収集する場合があります：</p>
+<ol>
+  <li><strong>端末内データ</strong>：学習履歴、単語帳データ、復習記録、APIキーはすべてお客様の端末内（SQLiteデータベースおよびlocalStorage）に保存されます。これらのデータは、お客様が明示的にクラウド同期を有効にしない限り、開発者のサーバーに自動送信されることはありません。</li>
+  <li><strong>アカウント情報</strong>：クラウドアカウント（Supabase Auth）を登録する場合、メールアドレスが収集されます。このメールアドレスは、認証およびパスワードリセットのためにのみ使用されます。</li>
+  <li><strong>クラウド同期データ</strong>：クラウド同期を有効にした場合、単語帳データ・学習進捗・設定情報が Supabase（米国）のサーバーに保存されます。</li>
+</ol>
+
+<h2>第2条：端末内データの保存について（クッキー・ローカルストレージ同意）</h2>
+<p>本アプリは、学習データ・設定情報・APIキーを端末内の SQLite データベースおよび localStorage に保存します。これらのデータはすべてお客様の端末内にのみ存在し、当社のサーバーには自動送信されません。アプリをアンインストールすることで、これらすべてのデータは完全に削除されます。アプリ内の「設定」からいつでもデータを手動削除いただけます。</p>
+
+<h2>第3条：APIキーについて</h2>
+<p>本アプリのAI機能（単語分析・チャット・作文添削・翻訳等）を利用するには、お客様ご自身で取得されたサードパーティAPIキー（DeepSeek / OpenAI / GLM）が必要です。APIキーはお客様の端末内（localStorage）にのみ保存され、開発者のサーバーには一切送信・保存されません。APIキーを用いたAPI呼び出しは、お客様の端末から直接各AIサービスプロバイダーに対して行われます。</p>
+
+<h2>第4条：個人情報の第三者提供について（不出售个人信息）</h2>
+<p>本アプリは、お客様の個人情報（メールアドレス、学習データ、APIキー等）を第三者に販売・譲渡・貸与することは一切ございません。法令に基づく開示請求があった場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。</p>
+
+<h2>第5条：第三者SDKについて</h2>
+<p>本アプリは以下の第三者サービスを利用しています：</p>
+<ul>
+  <li><strong>Supabase</strong>（米国）：認証、クラウドデータ保存。プライバシーポリシー：<a href="https://supabase.com/privacy" target="_blank">https://supabase.com/privacy</a></li>
+  <li><strong>Vosk</strong>：オフライン音声認識エンジン。音声データは端末内で処理され、外部送信されません。</li>
+  <li><strong>ML Kit Text Recognition</strong>：オフラインOCRエンジン。画像データは端末内で処理され、外部送信されません。</li>
+  <li><strong>Google Fonts</strong>（CDN）：フォント配信。アクセス時にIPアドレスがGoogleに送信される可能性があります。</li>
+  <li><strong>Google Play Billing</strong>（予備）：将来的なアプリ内課金のために統合されています。現在は使用されていません。</li>
+</ul>
+
+<h2>第6条：データの削除とアカウントの削除</h2>
+<ol>
+  <li><strong>ローカルデータの削除</strong>：アプリのアンインストールにより、端末内の全データが完全に削除されます。また、アプリ内「設定」→「キャッシュをクリア」からもデータを削除できます。</li>
+  <li><strong>クラウドアカウントの削除</strong>：アプリ内「アカウント」→「アカウント削除」から削除をリクエストできます。削除リクエスト後、クラウド上の全データ（単語帳・学習進捗・設定）が完全に削除されます。この操作は取り消せません。</li>
+  <li><strong>データ削除の連絡先</strong>：削除に関するお問い合わせは、下記の開発者連絡先までご連絡ください。</li>
+</ol>
+
+<h2>第7条：データセキュリティ</h2>
+<p>本アプリは、端末内データの保護のためにSQLiteの暗号化機能（Android標準）を利用しています。クラウドデータはSupabaseのセキュリティ機構（RLS / TLS暗号化通信）によって保護されています。ただし、インターネットを通じたデータ送信には完全な安全性を保証することはできません。</p>
+
+<h2>第8条：日本国個人情報保護法への対応</h2>
+<p>本アプリは、「個人情報の保護に関する法律」（平成15年法律第57号、令和2年改正法を含む）を遵守し、お客様の個人情報の適正な取り扱いに努めます。お客様は、ご自身の個人情報の開示・訂正・利用停止を請求する権利を有します。</p>
+
+<h2>第9条：お問い合わせ</h2>
+<p>本プライバシーポリシーに関するお問い合わせは、以下までご連絡ください：</p>
+<p>📧 メール：<a href="mailto:alpha5954@163.com">alpha5954@163.com</a></p>
+<p>開発者：玖佰伍拾肆（95）</p>
+</div>
+
+<!-- ====== 中文 ====== -->
+<div class="lang-section">
+<span class="lang-label">中文（简体）</span>
+<p><strong>最后更新日期：2026年8月10日</strong></p>
+<p>本隐私政策说明啾呜英语（以下简称"本应用"）如何处理您的个人信息。</p>
+
+<h2>第1条：我们收集的信息</h2>
+<ol>
+  <li><strong>设备本地数据</strong>：学习记录、词库数据、复习记录、API Key 全部保存在您的设备本地（SQLite 数据库和 localStorage）。除非您主动开启云端同步，否则这些数据不会自动上传至开发者服务器。</li>
+  <li><strong>账号信息</strong>：注册云端账号（Supabase Auth）时，会收集您的邮箱地址。此邮箱仅用于身份认证和密码重置。</li>
+  <li><strong>云端同步数据</strong>：开启云端同步后，词库数据、学习进度、设置信息将保存在 Supabase（美国）服务器上。</li>
+</ol>
+
+<h2>第2条：关于设备本地数据存储（Cookie 与本地存储同意）</h2>
+<p>本应用将学习数据、设置信息、API Key 存储在设备本地的 SQLite 数据库和 localStorage 中。这些数据仅存在于您的设备上，不会自动发送至我们的服务器。卸载本应用将彻底删除所有这些数据。您可以在应用内「设置」中随时手动删除数据。</p>
+
+<h2>第3条：关于 API Key</h2>
+<p>使用本应用的 AI 功能（单词分析、聊天、作文批改、翻译等）需要您自行获取的第三方 API Key（DeepSeek / OpenAI / GLM）。API Key 仅保存在您的设备本地（localStorage），开发者不会上传、收集您的密钥。API 调用从您的设备直接发往各 AI 服务商。</p>
+
+<h2>第4条：个人信息不对外提供（不出售个人信息）</h2>
+<p>本应用绝不出售、转让或出借您的个人信息（邮箱地址、学习数据、API Key 等）给任何第三方。除法律要求的披露外，未经您的同意，我们不会向第三方提供您的个人信息。</p>
+
+<h2>第5条：第三方 SDK</h2>
+<ul>
+  <li><strong>Supabase</strong>（美国）：用于身份认证和云数据存储。<a href="https://supabase.com/privacy" target="_blank">隐私政策</a></li>
+  <li><strong>Vosk</strong>：离线语音识别引擎。音频数据在设备本地处理，不对外发送。</li>
+  <li><strong>ML Kit Text Recognition</strong>：离线 OCR 引擎。图像数据在设备本地处理，不对外发送。</li>
+  <li><strong>Google Fonts</strong>（CDN）：字体分发。访问时 IP 地址可能被发送至 Google。</li>
+  <li><strong>Google Play Billing</strong>（预埋）：为将来应用内购买集成，当前未启用。</li>
+</ul>
+
+<h2>第6条：数据删除与账号注销</h2>
+<ol>
+  <li><strong>删除本地数据</strong>：卸载应用即可彻底删除设备内全部数据。也可通过应用内「设置」→「清空缓存」手动删除。</li>
+  <li><strong>删除云端账号</strong>：在应用内「账号」→「删除账号」发起注销。注销后云端全部数据（词库、学习进度、设置）将被永久删除。此操作不可撤销。</li>
+  <li><strong>数据删除联系</strong>：如有数据删除相关问题，请通过下方开发者联系方式联系我们。</li>
+</ol>
+
+<h2>第7条：数据安全</h2>
+<p>本应用使用 Android 系统标准 SQLite 加密保护本地数据。云端数据通过 Supabase 的安全机制（RLS / TLS 加密传输）保护。但请注意，互联网数据传输无法保证 100% 安全。</p>
+
+<h2>第8条：用户权利</h2>
+<p>您有权要求查阅、更正或删除我们持有的您的个人信息。如需行使上述权利，请通过下方联系方式联系我们。我们将在合理期限内响应您的请求。</p>
+
+<h2>第9条：联系方式</h2>
+<p>如果您对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+<p>📧 邮箱：<a href="mailto:alpha5954@163.com">alpha5954@163.com</a></p>
+<p>开发者：玖佰伍拾肆</p>
+</div>
+
+<div class="footer">
+  <p>啾呜英語 (95-English) &copy; 2026 &nbsp;|&nbsp; <a href="https://alpha5954.github.io/95english-tos/">サービス利用規約 / 服务条款</a></p>
+</div>
+
+</body>
+</html>
