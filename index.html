@@ -44,15 +44,26 @@
   .lang-label { font-size: .75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; display: block; }
   .footer { text-align: center; margin-top: 32px; padding: 16px; font-size: .78rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
   a { color: var(--primary); }
+  .lang-switch { display:flex; gap:8px; margin:0 0 20px; }
+  .lang-switch button {
+    flex:1; padding:10px 14px; font-size:.9rem; font-weight:600; cursor:pointer;
+    border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text-secondary);
+  }
+  .lang-switch button.active { background:var(--primary); color:#fff; border-color:var(--primary); }
 </style>
 </head>
 <body>
 
 <h1>プライバシーポリシー / 隐私政策</h1>
-<p style="color:var(--text-secondary);margin-bottom:20px;">啾呜英語（95-English）</p>
+<p style="color:var(--text-secondary);margin-bottom:8px;">啾呜英語（95-English）</p>
+
+<div class="lang-switch">
+  <button id="btnLangJa" onclick="switchLang('ja')">日本語</button>
+  <button id="btnLangZh" onclick="switchLang('zh')">中文</button>
+</div>
 
 <!-- ====== 日本語 ====== -->
-<div class="lang-section">
+<div class="lang-section" id="section-ja">
 <span class="lang-label">日本語</span>
 <p><strong>最終更新日：2026年8月10日</strong></p>
 <p>本プライバシーポリシーは、啾呜英語（以下「本アプリ」）がお客様の個人情報をどのように取り扱うかについて説明するものです。</p>
@@ -61,7 +72,7 @@
 <p>本アプリは、以下の情報を収集する場合があります：</p>
 <ol>
   <li><strong>端末内データ</strong>：学習履歴、単語帳データ、復習記録、APIキーはすべてお客様の端末内（SQLiteデータベースおよびlocalStorage）に保存されます。これらのデータは、お客様が明示的にクラウド同期を有効にしない限り、開発者のサーバーに自動送信されることはありません。</li>
-  <li><strong>アカウント情報</strong>：クラウドアカウント（Supabase Auth）を登録する場合、メールアドレスが収集されます。このメールアドレスは、認証およびパスワードリセットのためにのみ使用されます。</li>
+  <li><strong>アカウント情報</strong>：クラウドアカウント（Supabase Auth）を登録する場合、メールアドレスが収集されます。このメールアドレスは、認証およびパスワードリセットのためにのみ使用されます。登録には有効な招待コードが必要です。</li>
   <li><strong>クラウド同期データ</strong>：クラウド同期を有効にした場合、単語帳データ・学習進捗・設定情報が Supabase（米国）のサーバーに保存されます。</li>
 </ol>
 
@@ -69,7 +80,7 @@
 <p>本アプリは、学習データ・設定情報・APIキーを端末内の SQLite データベースおよび localStorage に保存します。これらのデータはすべてお客様の端末内にのみ存在し、当社のサーバーには自動送信されません。アプリをアンインストールすることで、これらすべてのデータは完全に削除されます。アプリ内の「設定」からいつでもデータを手動削除いただけます。</p>
 
 <h2>第3条：APIキーについて</h2>
-<p>本アプリのAI機能（単語分析・チャット・作文添削・翻訳等）を利用するには、お客様ご自身で取得されたサードパーティAPIキー（DeepSeek / OpenAI / GLM）が必要です。APIキーはお客様の端末内（localStorage）にのみ保存され、開発者のサーバーには一切送信・保存されません。APIキーを用いたAPI呼び出しは、お客様の端末から直接各AIサービスプロバイダーに対して行われます。</p>
+<p>本アプリのAI機能（単語分析・チャット・作文添削・翻訳等）を利用するには、お客様ご自身で取得されたサードパーティAPIキー（DeepSeek / Qwen / OpenAI / GLM）が必要です。APIキーはお客様の端末内（localStorage）にのみ保存され、開発者のサーバーには一切送信・保存されません。APIキーを用いたAPI呼び出しは、お客様の端末から直接各AIサービスプロバイダーに対して行われます。</p>
 
 <h2>第4条：個人情報の第三者提供について（不出售个人信息）</h2>
 <p>本アプリは、お客様の個人情報（メールアドレス、学習データ、APIキー等）を第三者に販売・譲渡・貸与することは一切ございません。法令に基づく開示請求があった場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。</p>
@@ -104,7 +115,7 @@
 </div>
 
 <!-- ====== 中文 ====== -->
-<div class="lang-section">
+<div class="lang-section" id="section-zh">
 <span class="lang-label">中文（简体）</span>
 <p><strong>最后更新日期：2026年8月10日</strong></p>
 <p>本隐私政策说明啾呜英语（以下简称"本应用"）如何处理您的个人信息。</p>
@@ -112,7 +123,7 @@
 <h2>第1条：我们收集的信息</h2>
 <ol>
   <li><strong>设备本地数据</strong>：学习记录、词库数据、复习记录、API Key 全部保存在您的设备本地（SQLite 数据库和 localStorage）。除非您主动开启云端同步，否则这些数据不会自动上传至开发者服务器。</li>
-  <li><strong>账号信息</strong>：注册云端账号（Supabase Auth）时，会收集您的邮箱地址。此邮箱仅用于身份认证和密码重置。</li>
+  <li><strong>账号信息</strong>：注册云端账号（Supabase Auth）时，会收集您的邮箱地址。此邮箱仅用于身份认证和密码重置。注册需使用有效邀请码。</li>
   <li><strong>云端同步数据</strong>：开启云端同步后，词库数据、学习进度、设置信息将保存在 Supabase（美国）服务器上。</li>
 </ol>
 
@@ -120,7 +131,7 @@
 <p>本应用将学习数据、设置信息、API Key 存储在设备本地的 SQLite 数据库和 localStorage 中。这些数据仅存在于您的设备上，不会自动发送至我们的服务器。卸载本应用将彻底删除所有这些数据。您可以在应用内「设置」中随时手动删除数据。</p>
 
 <h2>第3条：关于 API Key</h2>
-<p>使用本应用的 AI 功能（单词分析、聊天、作文批改、翻译等）需要您自行获取的第三方 API Key（DeepSeek / OpenAI / GLM）。API Key 仅保存在您的设备本地（localStorage），开发者不会上传、收集您的密钥。API 调用从您的设备直接发往各 AI 服务商。</p>
+<p>使用本应用的 AI 功能（单词分析、聊天、作文批改、翻译等）需要您自行获取的第三方 API Key（DeepSeek / Qwen / OpenAI / GLM）。API Key 仅保存在您的设备本地（localStorage），开发者不会上传、收集您的密钥。API 调用从您的设备直接发往各 AI 服务商。</p>
 
 <h2>第4条：个人信息不对外提供（不出售个人信息）</h2>
 <p>本应用绝不出售、转让或出借您的个人信息（邮箱地址、学习数据、API Key 等）给任何第三方。除法律要求的披露外，未经您的同意，我们不会向第三方提供您的个人信息。</p>
@@ -157,5 +168,29 @@
   <p>啾呜英語 (95-English) &copy; 2026 &nbsp;|&nbsp; <a href="https://alpha5954.github.io/95english-tos/">サービス利用規約 / 服务条款</a></p>
 </div>
 
+<script>
+function switchLang(lang) {
+  var ja = document.getElementById('section-ja');
+  var zh = document.getElementById('section-zh');
+  if (ja) ja.style.display = lang === 'ja' ? 'block' : 'none';
+  if (zh) zh.style.display = lang === 'zh' ? 'block' : 'none';
+  var bj = document.getElementById('btnLangJa');
+  var bz = document.getElementById('btnLangZh');
+  if (bj) bj.classList.toggle('active', lang === 'ja');
+  if (bz) bz.classList.toggle('active', lang === 'zh');
+  var links = document.querySelectorAll('.footer a');
+  for (var i = 0; i < links.length; i++) {
+    var h = links[i].getAttribute('href');
+    if (h && h.indexOf('95english-') !== -1) {
+      links[i].setAttribute('href', h.split('?')[0] + '?lang=' + lang);
+    }
+  }
+}
+(function() {
+  var l = new URLSearchParams(window.location.search).get('lang') ||
+          (navigator.language || 'ja').toLowerCase();
+  switchLang(l.indexOf('zh') === 0 ? 'zh' : 'ja');
+})();
+</script>
 </body>
 </html>
